@@ -1,0 +1,66 @@
+{
+  "company": {
+    "legal_name": "PT. Akkur Kreasi Indonesia",
+    "display_name": "Akkur Kreasi Indonesia",
+    "abbreviation": "AKKI",
+    "tagline_footer": "Integrated Technology and Human Resources Solutions",
+    "site_tagline": "Konsultan IT, Pengembangan SDM, dan Solusi Digital",
+    "sources": ["about page body", "WordPress site name/description", "footer widget"]
+  },
+  "address": {
+    "building": "Gedung Arva Gondangdia, Lt. 3",
+    "street": "Jl. RP. Soeroso No. 40 BC",
+    "kelurahan": "Gondangdia",
+    "kecamatan": "Menteng",
+    "city": "Jakarta Pusat",
+    "postal_code": "10350",
+    "country": "Indonesia",
+    "as_written": {
+      "footer": "Gedung Arva Gondangdia, Lt. 3 Jl. RP. Soeroso No. 40 BC Kel. Gondangdia Kec. Menteng Jakarta Pusat 10350",
+      "contact_page": "Gedung Arva Gondangdia, Lt. 3, Jl. RP. Soeroso No. 40 BC, Gondangdia, Menteng Jakarta Pusat 10350"
+    },
+    "map_embed": null,
+    "conflict": false,
+    "note": "The two versions differ only in punctuation and the 'Kel.'/'Kec.' prefixes. No Google Maps embed or link exists on the site."
+  },
+  "phones": [
+    { "number": "021 390 5967", "e164": "+62213905967", "type": "landline", "shown_on": ["footer"], "clickable": false },
+    { "number": "0812 9881 9679", "e164": "+6281298819679", "type": "mobile / WhatsApp", "shown_on": ["footer", "contact page"], "clickable": false }
+  ],
+  "phones_note": "Neither number is a tel: link on the current site. The landline appears only in the footer, not on the contact page.",
+  "emails": [
+    { "address": "akkur.kreasi@gmail.com", "shown_as_text_on": ["footer", "contact page"], "clickable": false },
+    { "address": "kreasiindonesia@akkurkreasi.com", "used_in": "footer 'Gmail' social icon mailto: link (subject=Konsultasi Layanan Akkur Kreasi Indonesia)", "visible_as_text": false }
+  ],
+  "whatsapp": {
+    "number": "+6281298819679",
+    "link": "https://wa.me/6281298819679?text=Halo%20Akkur%20Kreasi%20Indonesia,%20saya%20ingin%20menanyakan%20layanan.",
+    "prefilled_message": "Halo Akkur Kreasi Indonesia, saya ingin menanyakan layanan.",
+    "shown_on": ["footer social icon"],
+    "matches_listed_mobile": true
+  },
+  "socials": {
+    "linkedin": { "url": null, "note": "Footer icon exists but its href is EMPTY" },
+    "instagram": { "url": null, "note": "Footer icon exists but its href is EMPTY" }
+  },
+  "forms": {
+    "contact_form": null,
+    "note": "The contact page has no form (WPForms and SureForms are installed, but no form is used). /customer-cabinet/ is a LatePoint booking-plugin customer login, not a contact form."
+  },
+  "operating_info": {
+    "training_hours": "09.00 s.d 15.00 WIB (from services page 'Keterangan', applies to training sessions, not office hours)",
+    "office_hours": null
+  },
+  "conflicts": [
+    {
+      "field": "email",
+      "values": ["akkur.kreasi@gmail.com", "kreasiindonesia@akkurkreasi.com"],
+      "detail": "The footer and contact page SHOW akkur.kreasi@gmail.com, but the footer email icon (labelled 'Gmail') actually opens kreasiindonesia@akkurkreasi.com. Ask the client which address is primary. The domain address is the better choice for a professional site."
+    },
+    {
+      "field": "socials",
+      "values": ["LinkedIn: (empty)", "Instagram: (empty)"],
+      "detail": "Icons are shown but link nowhere. Ask the client for the real profile URLs, or drop them."
+    }
+  ]
+}
