@@ -1,7 +1,12 @@
 <?php
 
-test('returns a successful response', function () {
-    $response = $this->get(route('home'));
+test('all public pages return a successful response', function (string $routeName) {
+    $response = $this->get(route($routeName));
 
     $response->assertOk();
-});
+})->with([
+    'home',
+    'about',
+    'services',
+    'contact',
+]);
