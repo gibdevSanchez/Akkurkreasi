@@ -109,15 +109,6 @@ export function WebGLCarousel3D() {
         };
     }, []);
 
-    const prevProgram =
-        selectedIdx !== null
-            ? TRAINING_PROGRAMS[(selectedIdx - 1 + total) % total]
-            : null;
-    const nextProgram =
-        selectedIdx !== null
-            ? TRAINING_PROGRAMS[(selectedIdx + 1) % total]
-            : null;
-
     return (
         <section
             id="program-pelatihan"
@@ -157,10 +148,10 @@ export function WebGLCarousel3D() {
                             type="button"
                             data-program-card
                             onClick={() => openModalAt(idx)}
-                            className="group flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-white/25 bg-[#2B947F]/80 px-5 py-4 text-left text-white transition-all duration-300 hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#16352F] hover:shadow-[0_18px_36px_-18px_rgba(14,72,61,0.55)]"
+                            className="group liquid-orange flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-white/25 bg-[#2B947F]/80 px-5 py-4 text-left text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#FDBA74] hover:shadow-[0_18px_36px_-18px_rgba(234,88,12,0.45)]"
                         >
                             <div className="flex min-w-0 items-center gap-3.5">
-                                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-white/15 font-mono text-[11px] text-white transition-colors group-hover:bg-[#39B29A] group-hover:text-white">
+                                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-white/15 font-mono text-[11px] text-white transition-colors duration-300 group-hover:bg-white group-hover:text-[#EA580C]">
                                     {program.index}
                                 </span>
                                 <span className="text-xs leading-snug font-medium tracking-[-0.01em] sm:text-[13px]">
@@ -168,7 +159,7 @@ export function WebGLCarousel3D() {
                                 </span>
                             </div>
 
-                            <ArrowUpRight className="size-4 shrink-0 text-white/70 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#39B29A]" />
+                            <ArrowUpRight className="size-4 shrink-0 text-white/70 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                         </button>
                     ))}
                 </div>
@@ -272,41 +263,14 @@ export function WebGLCarousel3D() {
                             </button>
                         </div>
 
-                        {/* Compact Action & Prev/Next Footer */}
-                        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/18 bg-[#227866] px-4 py-3.5 sm:px-6">
-                            <div className="hidden items-center gap-2 text-xs text-white/80 sm:flex">
-                                {prevProgram && (
-                                    <button
-                                        type="button"
-                                        onClick={() => stepModal(-1)}
-                                        className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/20 bg-white/8 px-3 py-1.5 transition-colors hover:bg-white/20 hover:text-white"
-                                    >
-                                        <ChevronLeft className="size-3.5" />
-                                        <span className="max-w-[110px] truncate">
-                                            {prevProgram.title}
-                                        </span>
-                                    </button>
-                                )}
-                                {nextProgram && (
-                                    <button
-                                        type="button"
-                                        onClick={() => stepModal(1)}
-                                        className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-white/20 bg-white/8 px-3 py-1.5 transition-colors hover:bg-white/20 hover:text-white"
-                                    >
-                                        <span className="max-w-[110px] truncate">
-                                            {nextProgram.title}
-                                        </span>
-                                        <ChevronRight className="size-3.5" />
-                                    </button>
-                                )}
-                            </div>
-
+                        {/* Compact Action Footer */}
+                        <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/18 bg-[#227866] px-4 py-3.5 sm:px-6">
                             <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
                                 <a
                                     href={selectedProgram.image}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 text-xs font-medium text-white transition-colors hover:bg-white/20"
+                                    className="liquid-orange inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 text-xs font-medium text-white transition-colors hover:border-[#FDBA74]"
                                 >
                                     <ExternalLink className="size-3.5" />
                                     <span>Buka Gambar</span>
@@ -315,7 +279,7 @@ export function WebGLCarousel3D() {
                                     href={`${GLOBAL_COPY.whatsappUrl}%20(${encodeURIComponent(selectedProgram.title)})`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#16352F] transition-colors hover:bg-[#F1FBF8] sm:text-sm"
+                                    className="liquid-orange inline-flex h-10 items-center justify-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#16352F] transition-colors hover:text-white sm:text-sm"
                                 >
                                     <span>Hubungi kami</span>
                                     <ArrowUpRight className="size-4" />

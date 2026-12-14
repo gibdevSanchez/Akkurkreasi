@@ -193,6 +193,87 @@
         0 14px 38px -14px rgba(16, 17, 19, 0.14);
 }
 
+/* Liquid orange water-fill animation on hover & press for all cards and card buttons */
+@keyframes liquid-wave-slosh {
+    0% {
+        transform: translate3d(0%, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.liquid-orange {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        scale 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-orange > * {
+    position: relative;
+    z-index: 2;
+}
+
+.liquid-orange::before,
+.liquid-orange::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 240%;
+    height: calc(100% + 28px);
+    pointer-events: none;
+    background-repeat: repeat-x;
+    background-size: 50% 100%;
+    will-change: translate, transform, opacity;
+}
+
+.liquid-orange::before {
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='akkorWater' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FB923C'/%3E%3Cstop offset='45%25' stop-color='%23F97316'/%3E%3Cstop offset='100%25' stop-color='%23EA580C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 16 C 150 2 450 2 600 16 C 750 30 1050 30 1200 16 L 1200 200 L 0 200 Z' fill='url(%23akkorWater)'/%3E%3C/svg%3E");
+    translate: 0 104%;
+    opacity: 0;
+    transition:
+        translate 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.35s ease;
+    animation: liquid-wave-slosh 4.4s linear infinite;
+}
+
+.liquid-orange::after {
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 18 C 150 4 450 4 600 18 C 750 32 1050 32 1200 18 L 1200 200 L 0 200 Z' fill='rgba(255,224,178,0.22)'/%3E%3C/svg%3E");
+    translate: 0 106%;
+    opacity: 0;
+    transition:
+        translate 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.4s ease;
+    animation: liquid-wave-slosh 5.8s linear infinite reverse;
+}
+
+.liquid-orange:hover::before,
+.liquid-orange:focus-visible::before,
+.liquid-orange:active::before {
+    translate: 0 0;
+    opacity: 1;
+}
+
+.liquid-orange:hover::after,
+.liquid-orange:focus-visible::after,
+.liquid-orange:active::after {
+    translate: 0 3px;
+    opacity: 1;
+}
+
+.liquid-orange:active {
+    scale: 0.988;
+}
+
 /* Kinetic marquee */
 @keyframes premotio-marquee {
     from {
@@ -217,6 +298,11 @@
         animation: none;
     }
     .pill-roll-track > span {
+        transition: none;
+    }
+    .liquid-orange::before,
+    .liquid-orange::after {
+        animation: none;
         transition: none;
     }
 }

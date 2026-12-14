@@ -132,7 +132,7 @@ export function BigTypeFooter({ showCtaBanner = true }: BigTypeFooterProps) {
                                 rel="noopener noreferrer"
                                 aria-label="WhatsApp"
                                 data-cursor="WA"
-                                className="inline-flex size-10 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white transition-colors hover:bg-white hover:text-[#16352F]"
+                                className="liquid-orange inline-flex size-10 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white transition-colors hover:border-[#FDBA74]"
                             >
                                 <MessageCircle className="size-4" />
                             </a>
@@ -140,7 +140,7 @@ export function BigTypeFooter({ showCtaBanner = true }: BigTypeFooterProps) {
                                 href={GLOBAL_COPY.emailMailto}
                                 aria-label="Gmail"
                                 data-cursor="EMAIL"
-                                className="inline-flex size-10 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white transition-colors hover:bg-white hover:text-[#16352F]"
+                                className="liquid-orange inline-flex size-10 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white transition-colors hover:border-[#FDBA74]"
                             >
                                 <Mail className="size-4" />
                             </a>
@@ -264,7 +264,7 @@ export function BigTypeFooter({ showCtaBanner = true }: BigTypeFooterProps) {
                         type="button"
                         onClick={() => smoothScrollTo(0)}
                         data-cursor="TOP"
-                        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-white/15 px-4 py-2 font-mono text-[10px] tracking-[0.18em] text-white uppercase transition-colors hover:bg-white hover:text-[#16352F]"
+                        className="liquid-orange inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/30 bg-white/15 px-4 py-2 font-mono text-[10px] tracking-[0.18em] text-white uppercase transition-colors hover:border-[#FDBA74]"
                     >
                         <span>Kembali ke Atas</span>
                         <ArrowUp className="size-3.5" />

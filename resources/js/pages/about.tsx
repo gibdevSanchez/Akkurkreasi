@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { PremotioLayout } from '@/components/premotio/PremotioLayout';
 import {
@@ -111,19 +110,19 @@ function AboutContent({ ready }: { ready: boolean }) {
                         data-reveal
                         className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-12"
                     >
-                        <article className="paper-card-shadow rounded-[2rem] border border-[#39B29A]/20 bg-white p-8 md:p-10 lg:col-span-5">
-                            <span className="font-mono text-[11px] tracking-[0.18em] text-[#39B29A]">
+                        <article className="group paper-card-shadow liquid-orange rounded-[2rem] border border-[#39B29A]/20 bg-white p-8 transition-all duration-500 hover:-translate-y-1 hover:border-[#F97316] md:p-10 lg:col-span-5">
+                            <span className="font-mono text-[11px] tracking-[0.18em] text-[#39B29A] transition-colors duration-500 group-hover:text-white/85">
                                 01
                             </span>
-                            <h2 className="display-tight mt-4 text-3xl font-medium">
+                            <h2 className="display-tight mt-4 text-3xl font-medium transition-colors duration-500 group-hover:text-white">
                                 {ABOUT_COPY.whoWeAreHeading}
                             </h2>
-                            <p className="mt-4 text-sm leading-relaxed text-[#45635D] md:text-[15px]">
+                            <p className="mt-4 text-sm leading-relaxed text-[#45635D] transition-colors duration-500 group-hover:text-white/90 md:text-[15px]">
                                 {ABOUT_COPY.whoWeAreDescription}
                             </p>
                         </article>
 
-                        <article className="paper-card-shadow rounded-[2rem] border border-[#39B29A] bg-[#39B29A] p-8 text-white md:p-10 lg:col-span-7">
+                        <article className="group paper-card-shadow liquid-orange rounded-[2rem] border border-[#39B29A] bg-[#39B29A] p-8 text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#FDBA74] md:p-10 lg:col-span-7">
                             <span className="font-mono text-[11px] tracking-[0.18em] text-white/75">
                                 02
                             </span>
@@ -158,7 +157,7 @@ function AboutContent({ ready }: { ready: boolean }) {
                         {ABOUT_BUSINESS_GROUPS.map((group) => (
                             <div
                                 key={group.index}
-                                className="rounded-[2rem] border border-white/25 bg-[#2B947F] p-8 md:p-10"
+                                className="group liquid-orange rounded-[2rem] border border-white/25 bg-[#2B947F] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-[#FDBA74] md:p-10"
                             >
                                 <span className="inline-block rounded-full border border-white/25 bg-white/15 px-3 py-1 font-mono text-[11px] text-white">
                                     {group.index}
@@ -170,10 +169,9 @@ function AboutContent({ ready }: { ready: boolean }) {
                                     {group.items.map((item) => (
                                         <li
                                             key={item}
-                                            className="flex items-center justify-between rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white"
+                                            className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white"
                                         >
                                             <span>{item}</span>
-                                            <ArrowUpRight className="size-3.5 text-white/75" />
                                         </li>
                                     ))}
                                 </ul>
@@ -258,15 +256,15 @@ function AboutContent({ ready }: { ready: boolean }) {
                             {COMPANY_ADVANTAGES.map((adv) => (
                                 <article
                                     key={adv.index}
-                                    className="rounded-[1.75rem] border border-[#39B29A]/18 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#39B29A]/45 hover:shadow-lg"
+                                    className="group liquid-orange rounded-[1.75rem] border border-[#39B29A]/18 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#F97316] hover:shadow-lg"
                                 >
-                                    <span className="font-mono text-xs text-[#39B29A]">
+                                    <span className="font-mono text-xs text-[#39B29A] transition-colors duration-500 group-hover:text-white/85">
                                         {adv.index}
                                     </span>
-                                    <h3 className="display-tight mt-4 text-xl font-medium">
+                                    <h3 className="display-tight mt-4 text-xl font-medium transition-colors duration-500 group-hover:text-white">
                                         {adv.title}
                                     </h3>
-                                    <p className="mt-2.5 text-sm leading-relaxed text-[#45635D]">
+                                    <p className="mt-2.5 text-sm leading-relaxed text-[#45635D] transition-colors duration-500 group-hover:text-white/90">
                                         {adv.description}
                                     </p>
                                 </article>

@@ -50,11 +50,11 @@ export function MagneticPill({
     };
 
     const variantClasses = {
-        dark: 'bg-[#39B29A] text-white border border-[#39B29A] hover:bg-[#2E9984] hover:border-[#2E9984]',
-        light: 'bg-white text-[#16352F] border border-white hover:bg-[#F1FBF8]',
-        ghost: 'bg-white/75 text-[#16352F] border border-[#39B29A]/30 backdrop-blur-md hover:border-[#39B29A] hover:bg-white',
+        dark: 'bg-[#39B29A] text-white border border-[#39B29A] hover:border-[#F97316]',
+        light: 'bg-white text-[#16352F] border border-white hover:text-white hover:border-white/80',
+        ghost: 'bg-white/75 text-[#16352F] border border-[#39B29A]/30 backdrop-blur-md hover:border-[#F97316] hover:text-white',
         'ghost-dark':
-            'bg-white/15 text-white border border-white/30 backdrop-blur-md hover:border-white/60 hover:bg-white/25',
+            'bg-white/15 text-white border border-white/30 backdrop-blur-md hover:border-[#FDBA74]',
     }[variant];
 
     const sizeClasses = {
@@ -64,7 +64,7 @@ export function MagneticPill({
     }[size];
 
     const sharedClasses = cn(
-        'group inline-flex cursor-pointer items-center justify-center rounded-full font-medium tracking-[-0.015em] transition-colors duration-300 select-none',
+        'group liquid-orange inline-flex cursor-pointer items-center justify-center rounded-full font-medium tracking-[-0.015em] transition-colors duration-500 select-none',
         variantClasses,
         sizeClasses,
         className,

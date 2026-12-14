@@ -68,9 +68,9 @@ export const GLOBAL_COPY = {
     footerCompanyHeading: 'Company',
     footerContactHeading: 'Hubungi kami',
     footerAddress:
-        'Gedung Arva Gondangdia, Lt. 3 Jl. RP. Soeroso No. 40 BC Kel. Gondangdia Kec. Menteng Jakarta Pusat 10350',
+        'Gedung Arva, Lt. 3, Jl. R.P. Soeroso No. 40 BC, RT.2/RW.2, Gondangdia, Kec. Menteng, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10350',
     contactPageAddress:
-        'Gedung Arva Gondangdia, Lt. 3, Jl. RP. Soeroso No. 40 BC, Gondangdia, Menteng Jakarta Pusat 10350',
+        'Gedung Arva, Lt. 3, Jl. R.P. Soeroso No. 40 BC, RT.2/RW.2, Gondangdia, Kec. Menteng, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10350',
     emailDisplay: 'akkur.kreasi@gmail.com',
     emailMailto:
         'mailto:kreasiindonesia@akkurkreasi.com?subject=Konsultasi%20Layanan%20Akkur%20Kreasi%20Indonesia',
@@ -536,7 +536,12 @@ export const CONTACT_COPY = {
     heading: 'Hubungi Kami',
     intro: 'Tim kami siap membantu Anda dalam merancang solusi teknologi informasi dan pengembangan sumber daya manusia yang terintegrasi, terukur, dan berkelanjutan. Hubungi kami untuk konsultasi awal dan diskusikan kebutuhan organisasi Anda bersama tenaga ahli kami.',
     address:
-        'Gedung Arva Gondangdia, Lt. 3, Jl. RP. Soeroso No. 40 BC, Gondangdia, Menteng Jakarta Pusat 10350',
+        'Gedung Arva, Lt. 3, Jl. R.P. Soeroso No. 40 BC, RT.2/RW.2, Gondangdia, Kec. Menteng, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10350',
+    mapTitle: 'Lokasi Gedung Arva — PT. Akkur Kreasi Indonesia di Google Maps',
+    mapEmbedUrl:
+        'https://maps.google.com/maps?q=Gedung%20Arva%2C%20Jl.%20R.P.%20Soeroso%20No.%2040%20BC%2C%20Gondangdia%2C%20Menteng%2C%20Jakarta%20Pusat%2010350&t=&z=17&ie=UTF8&iwloc=&output=embed',
+    mapExternalUrl:
+        'https://www.google.com/maps/search/?api=1&query=Gedung+Arva,+Jl.+R.P.+Soeroso+No.+40+BC,+RT.2/RW.2,+Gondangdia,+Kec.+Menteng,+Kota+Jakarta+Pusat,+Daerah+Khusus+Ibukota+Jakarta+10350',
     phone: '0812 9881 9679',
     email: 'akkur.kreasi@gmail.com',
 } as const;

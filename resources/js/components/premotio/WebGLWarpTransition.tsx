@@ -225,10 +225,10 @@ export function WebGLWarpTransition() {
                     {HOME_SOLUTIONS.map((item) => (
                         <article
                             key={item.index}
-                            className="flex flex-col justify-between rounded-[2rem] border border-white/25 bg-[#2B947F]/85 p-7 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-white/45 md:p-9"
+                            className="group liquid-orange flex flex-col justify-between rounded-[2rem] border border-white/25 bg-[#2B947F]/85 p-7 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-[#FDBA74] md:p-9"
                         >
                             <div>
-                                <span className="inline-block rounded-full border border-white/25 bg-white/15 px-3 py-1 font-mono text-[11px] text-white">
+                                <span className="inline-block rounded-full border border-white/25 bg-white/15 px-3 py-1 font-mono text-[11px] text-white transition-colors duration-300 group-hover:border-white/45 group-hover:bg-white/20">
                                     {item.index}
                                 </span>
                                 <h3 className="display-tight mt-5 text-2xl font-medium text-white md:text-3xl">

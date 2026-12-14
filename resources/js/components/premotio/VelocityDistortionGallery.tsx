@@ -96,7 +96,7 @@ export function VelocityDistortionGallery({
                             type="button"
                             onClick={() => setActivePhoto(photo)}
                             data-cursor="ZOOM"
-                            className="group paper-card-shadow relative cursor-pointer overflow-hidden rounded-[1.75rem] border border-[#39B29A]/18 bg-white text-left"
+                            className="group paper-card-shadow liquid-orange relative cursor-pointer overflow-hidden rounded-[1.75rem] border border-[#39B29A]/18 bg-white text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#F97316]"
                         >
                             <div className="aspect-[4/3] overflow-hidden bg-[#E5F2EE]">
                                 <img
@@ -107,10 +107,10 @@ export function VelocityDistortionGallery({
                                 />
                             </div>
                             <div className="flex items-center justify-between gap-2 p-4">
-                                <span className="truncate text-sm font-medium tracking-[-0.015em]">
+                                <span className="truncate text-sm font-medium tracking-[-0.015em] transition-colors duration-500 group-hover:text-white">
                                     {photo.title}
                                 </span>
-                                <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#39B29A]/25 text-[#39B29A] transition-colors group-hover:border-[#39B29A] group-hover:bg-[#39B29A] group-hover:text-white">
+                                <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#39B29A]/25 text-[#39B29A] transition-colors duration-500 group-hover:border-white group-hover:bg-white group-hover:text-[#EA580C]">
                                     <Expand className="size-3.5" />
                                 </span>
                             </div>

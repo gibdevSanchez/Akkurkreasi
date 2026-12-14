@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { FOCUS_SERVICES, HOME_COPY } from '@/data/akkur';
-import {
-    prefersReducedMotion,
-    scrollState,
-    smoothScrollTo,
-} from '@/lib/motion';
+import { prefersReducedMotion, scrollState } from '@/lib/motion';
 import { about } from '@/routes';
 import { MagneticPill } from './MagneticPill';
 
@@ -343,24 +339,6 @@ export function PinnedStoryShowcase() {
         };
     }, []);
 
-    const jumpToChapter = (idx: number) => {
-        if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-            selectMobileChapter(idx);
-            return;
-        }
-        const track = trackRef.current;
-        if (!track) {
-            return;
-        }
-        const rect = track.getBoundingClientRect();
-        const trackTop = rect.top + window.scrollY;
-        const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-        const chapterRatio = idx / (FOCUS_SERVICES.length - 1);
-        const linearRatio = 0.04 + chapterRatio * 0.84;
-        const targetY = trackTop + linearRatio * scrollable;
-        smoothScrollTo(targetY);
-    };
-
     const current = FOCUS_SERVICES[activeIndex] ?? FOCUS_SERVICES[0];
 
     return (
@@ -385,7 +363,7 @@ export function PinnedStoryShowcase() {
             <div ref={trackRef} className="relative lg:h-[300vh]">
                 <div className="flex flex-col justify-center px-5 pb-14 lg:sticky lg:top-0 lg:h-[100svh] lg:px-10 lg:pt-24 lg:pb-8">
                     <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
-                        {/* Compact chapter selector rail (always cleanly below fixed Navbar) */}
+                        {/* Compact chapter progress rail (always cleanly below fixed Navbar) */}
                         <div className="flex items-center justify-between gap-4 border-b border-white/20 pb-3">
                             <div className="flex items-center gap-3">
                                 <span className="font-mono text-xs text-white tabular-nums">
@@ -399,24 +377,6 @@ export function PinnedStoryShowcase() {
                                         }}
                                     />
                                 </div>
-                            </div>
-
-                            <div className="flex items-center gap-1.5 sm:gap-2">
-                                {FOCUS_SERVICES.map((item, idx) => (
-                                    <button
-                                        key={item.index}
-                                        type="button"
-                                        onClick={() => jumpToChapter(idx)}
-                                        data-cursor={item.index}
-                                        className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] transition-all duration-300 ${
-                                            idx === activeIndex
-                                                ? 'bg-white text-[#16352F]'
-                                                : 'border border-white/25 bg-white/12 text-white/85 hover:border-white/55 hover:text-white'
-                                        }`}
-                                    >
-                                        {item.index}
-                                    </button>
-                                ))}
                             </div>
                         </div>
 
@@ -494,15 +454,6 @@ export function PinnedStoryShowcase() {
                                     className="h-full w-full"
                                     aria-label={current.title}
                                 />
-
-                                <div className="pointer-events-none absolute right-4 bottom-4 left-4 flex items-center justify-between rounded-full border border-white/25 bg-[#247D6B]/85 px-4 py-2 font-mono text-[11px] text-white backdrop-blur-md">
-                                    <span className="truncate">
-                                        {current.index} — {current.title}
-                                    </span>
-                                    <span className="text-white/75">
-                                        {current.index} / 04
-                                    </span>
-                                </div>
                             </div>
                         </div>
                     </div>

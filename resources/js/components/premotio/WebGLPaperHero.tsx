@@ -1,12 +1,7 @@
-import { ArrowDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { HERO_PAPER_CARDS, HOME_COPY } from '@/data/akkur';
-import {
-    prefersReducedMotion,
-    scrollState,
-    smoothScrollTo,
-} from '@/lib/motion';
+import { prefersReducedMotion, scrollState } from '@/lib/motion';
 import { contact } from '@/routes';
 import { MagneticPill } from './MagneticPill';
 
@@ -452,16 +447,6 @@ export function WebGLPaperHero({ ready }: WebGLPaperHeroProps) {
                 }`}
             />
 
-            {/* Top editorial pill — verbatim home.md eyebrow */}
-            <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-center text-[11px] text-[#35635A]">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#39B29A]/25 bg-white/80 px-4 py-1.5 backdrop-blur-md">
-                    <span className="size-1.5 rounded-full bg-[#39B29A]" />
-                    <span className="font-mono tracking-[0.14em] uppercase">
-                        {HOME_COPY.heroEyebrow}
-                    </span>
-                </div>
-            </div>
-
             {/* Centerpiece Tight-Tracked Premotio Editorial Typography */}
             <div className="relative z-20 mx-auto my-auto flex max-w-5xl flex-col items-center py-5 text-center md:py-7">
                 <div className="rounded-[2rem] border border-white/60 bg-[#F3F4F6]/75 px-6 py-7 shadow-[0_24px_80px_-34px_rgba(22,53,47,0.16)] backdrop-blur-[10px] md:px-12 md:py-10">
@@ -517,19 +502,6 @@ export function WebGLPaperHero({ ready }: WebGLPaperHeroProps) {
                         </MagneticPill>
                     </div>
                 </div>
-            </div>
-
-            {/* Bottom scroll cue */}
-            <div className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-center border-t border-[#39B29A]/18 pt-5 text-xs text-[#45635D]">
-                <button
-                    type="button"
-                    onClick={() => smoothScrollTo('#solusi')}
-                    data-cursor="SCROLL"
-                    className="group inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#39B29A]/25 bg-white/80 px-4 py-1.5 font-mono text-[10px] tracking-[0.18em] text-[#16352F] uppercase backdrop-blur-md transition-colors hover:border-[#39B29A] hover:bg-[#39B29A] hover:text-white"
-                >
-                    <span>{HOME_COPY.solutionsHeading}</span>
-                    <ArrowDown className="size-3 transition-transform duration-300 group-hover:translate-y-0.5" />
-                </button>
             </div>
         </section>
     );

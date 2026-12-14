@@ -118,16 +118,16 @@ function ServicesContent({ ready }: { ready: boolean }) {
                                 <article
                                     key={item.index}
                                     data-cursor="LAYANAN"
-                                    className="group flex flex-col justify-between rounded-[1.75rem] border border-[#39B29A]/18 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#39B29A]/45 hover:shadow-[0_24px_48px_-28px_rgba(22,53,47,0.22)]"
+                                    className="group liquid-orange flex flex-col justify-between rounded-[1.75rem] border border-[#39B29A]/18 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#F97316] hover:shadow-[0_24px_48px_-28px_rgba(234,88,12,0.35)]"
                                 >
                                     <div>
-                                        <span className="inline-block rounded-full border border-[#39B29A]/20 bg-[#F1FBF8] px-3 py-1 font-mono text-[11px] text-[#39B29A]">
+                                        <span className="inline-block rounded-full border border-[#39B29A]/20 bg-[#F1FBF8] px-3 py-1 font-mono text-[11px] text-[#39B29A] transition-colors duration-500 group-hover:border-white/40 group-hover:bg-white/20 group-hover:text-white">
                                             {item.index}
                                         </span>
-                                        <h3 className="display-tight mt-6 text-2xl font-medium">
+                                        <h3 className="display-tight mt-6 text-2xl font-medium transition-colors duration-500 group-hover:text-white">
                                             {item.title}
                                         </h3>
-                                        <p className="mt-3 text-sm leading-relaxed text-[#45635D] md:text-[15px]">
+                                        <p className="mt-3 text-sm leading-relaxed text-[#45635D] transition-colors duration-500 group-hover:text-white/90 md:text-[15px]">
                                             {item.description}
                                         </p>
                                     </div>
