@@ -363,7 +363,6 @@ export const SERVICES_COPY = {
     intro: 'Kami menyediakan berbagai solusi profesional untuk mendukung pengembangan organisasi dan sumber daya manusia. Dengan pendekatan praktis, pengalaman industri, dan fasilitas yang mendukung, kami siap membantu meningkatkan kompetensi, produktivitas, serta kualitas kinerja secara berkelanjutan.',
     businessFieldsHeading: 'Bidang Usaha',
     trainingProgramsHeading: 'Program Pelatihan',
-    notesHeading: 'Keterangan :',
     trainingRoomsHeading: 'Ruang Pelatihan',
 } as const;
 
@@ -504,13 +503,6 @@ export const TRAINING_PROGRAMS: TrainingProgram[] = [
         image: '/images/akkur/programs/new-training.png',
     },
 ];
-
-export const TRAINING_NOTES = [
-    'Harga tersebut belum termasuk pajak yang berlaku',
-    'Pelatihan dilaksanakan pukul 09.00 s.d 15.00 WIB',
-    'Harga tersebut sudah termasuk snack 2x dan makan siang/hari selama pelatihan',
-    'Harga tersebut sudah termasuk materi, ATK, Sertifikat dan Souvenir',
-] as const;
 
 export const TRAINING_ROOM_PHOTOS: GalleryPhoto[] = [
     {

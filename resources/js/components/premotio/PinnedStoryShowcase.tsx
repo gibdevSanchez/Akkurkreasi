@@ -77,8 +77,18 @@ const DECK_FRAGMENT = /* glsl */ `
 export function PinnedStoryShowcase() {
     const trackRef = useRef<HTMLDivElement | null>(null);
     const canvasRef = useRef<HTMLCanvasElement | null>(null);
+    const activeIndexRef = useRef(0);
     const [activeIndex, setActiveIndex] = useState(0);
     const [displayProgress, setDisplayProgress] = useState(0);
+
+    const touchStartXRef = useRef<number | null>(null);
+
+    const selectMobileChapter = (idx: number) => {
+        const clamped = Math.max(0, Math.min(FOCUS_SERVICES.length - 1, idx));
+        activeIndexRef.current = clamped;
+        setActiveIndex(clamped);
+        setDisplayProgress(clamped / Math.max(1, FOCUS_SERVICES.length - 1));
+    };
 
     useEffect(() => {
         if (
@@ -177,9 +187,9 @@ export function PinnedStoryShowcase() {
             const h = Math.max(1, rect.height);
             renderer.setSize(w, h, false);
             camera.aspect = w / h;
-            // Keep card cleanly framed above bottom caption pill
+            // Keep card cleanly framed above bottom caption pill on mobile & desktop
             camera.position.z =
-                camera.aspect < 1.25 ? 6.2 : camera.aspect > 1.75 ? 5.15 : 5.45;
+                camera.aspect < 1.25 ? 6.4 : camera.aspect > 1.75 ? 5.15 : 5.45;
             camera.updateProjectionMatrix();
         };
 
@@ -201,30 +211,46 @@ export function PinnedStoryShowcase() {
 
         const animate = () => {
             const rect = track.getBoundingClientRect();
-            const scrollable = Math.max(1, rect.height - window.innerHeight);
-            const rawLinear = Math.max(0, Math.min(1, -rect.top / scrollable));
-            // Reserve hold room at start (01) and end (04) while fully pinned
-            const rawProgress = Math.max(
-                0,
-                Math.min(1, (rawLinear - 0.04) / 0.84),
-            );
-
+            const isDesktop = window.innerWidth >= 1024;
             const maxIdx = FOCUS_SERVICES.length - 1;
+
+            let rawProgress = 0;
+            if (isDesktop) {
+                const scrollable = Math.max(
+                    1,
+                    rect.height - window.innerHeight,
+                );
+                const rawLinear = Math.max(
+                    0,
+                    Math.min(1, -rect.top / scrollable),
+                );
+                // Reserve hold room at start (01) and end (04) while fully pinned
+                rawProgress = Math.max(
+                    0,
+                    Math.min(1, (rawLinear - 0.04) / 0.84),
+                );
+            } else {
+                rawProgress = activeIndexRef.current / Math.max(1, maxIdx);
+            }
+
             const targetStage = rawProgress * maxIdx;
             smoothStage += (targetStage - smoothStage) * 0.12;
 
-            const nearestIdx = Math.min(
-                maxIdx,
-                Math.max(0, Math.round(smoothStage)),
-            );
-            if (nearestIdx !== lastReportedIdx) {
-                lastReportedIdx = nearestIdx;
-                setActiveIndex(nearestIdx);
-            }
+            if (isDesktop) {
+                const nearestIdx = Math.min(
+                    maxIdx,
+                    Math.max(0, Math.round(smoothStage)),
+                );
+                if (nearestIdx !== lastReportedIdx) {
+                    lastReportedIdx = nearestIdx;
+                    activeIndexRef.current = nearestIdx;
+                    setActiveIndex(nearestIdx);
+                }
 
-            if (Math.abs(rawProgress - lastProgressUi) > 0.008) {
-                lastProgressUi = rawProgress;
-                setDisplayProgress(rawProgress);
+                if (Math.abs(rawProgress - lastProgressUi) > 0.008) {
+                    lastProgressUi = rawProgress;
+                    setDisplayProgress(rawProgress);
+                }
             }
 
             mouse.sx += (mouse.x - mouse.sx) * 0.08;
@@ -318,6 +344,10 @@ export function PinnedStoryShowcase() {
     }, []);
 
     const jumpToChapter = (idx: number) => {
+        if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+            selectMobileChapter(idx);
+            return;
+        }
         const track = trackRef.current;
         if (!track) {
             return;
@@ -351,9 +381,9 @@ export function PinnedStoryShowcase() {
                 </div>
             </div>
 
-            {/* Pinned Scroll-Storytelling Track */}
+            {/* Pinned Scroll-Storytelling Track on desktop; interactive tap/swipe on mobile */}
             <div ref={trackRef} className="relative lg:h-[300vh]">
-                <div className="flex flex-col justify-center px-5 pb-16 lg:sticky lg:top-0 lg:h-[100svh] lg:px-10 lg:pt-24 lg:pb-8">
+                <div className="flex flex-col justify-center px-5 pb-14 lg:sticky lg:top-0 lg:h-[100svh] lg:px-10 lg:pt-24 lg:pb-8">
                     <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
                         {/* Compact chapter selector rail (always cleanly below fixed Navbar) */}
                         <div className="flex items-center justify-between gap-4 border-b border-white/20 pb-3">
@@ -390,7 +420,7 @@ export function PinnedStoryShowcase() {
                             </div>
                         </div>
 
-                        {/* Split Narrative + WebGL 3D Deck — guaranteed fit on any laptop height */}
+                        {/* Split Narrative + WebGL 3D Deck — guaranteed fit on any viewport */}
                         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
                             <div className="flex flex-col justify-center lg:col-span-5">
                                 <div
@@ -422,6 +452,33 @@ export function PinnedStoryShowcase() {
 
                             <div
                                 data-cursor="SCROLL"
+                                onTouchStart={(event) => {
+                                    touchStartXRef.current =
+                                        event.touches[0]?.clientX ?? null;
+                                }}
+                                onTouchEnd={(event) => {
+                                    if (
+                                        touchStartXRef.current === null ||
+                                        window.innerWidth >= 1024
+                                    ) {
+                                        return;
+                                    }
+                                    const endX =
+                                        event.changedTouches[0]?.clientX ??
+                                        touchStartXRef.current;
+                                    const dx = endX - touchStartXRef.current;
+                                    touchStartXRef.current = null;
+                                    if (Math.abs(dx) > 36) {
+                                        const next =
+                                            dx < 0
+                                                ? Math.min(
+                                                      FOCUS_SERVICES.length - 1,
+                                                      activeIndex + 1,
+                                                  )
+                                                : Math.max(0, activeIndex - 1);
+                                        selectMobileChapter(next);
+                                    }
+                                }}
                                 className="relative h-[290px] w-full overflow-hidden rounded-[1.75rem] border border-white/25 bg-[#2B947F] sm:h-[340px] lg:col-span-7 lg:h-[clamp(290px,54svh,440px)] lg:rounded-[2rem]"
                             >
                                 <div
@@ -453,7 +510,7 @@ export function PinnedStoryShowcase() {
             </div>
 
             {/* Clean teal tail buffer so chapter 04 never collides visually with the light section below */}
-            <div className="h-12 md:h-16" aria-hidden="true" />
+            <div className="h-8 md:h-12" aria-hidden="true" />
         </section>
     );
 }

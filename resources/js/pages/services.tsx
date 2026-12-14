@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { PremotioLayout } from '@/components/premotio/PremotioLayout';
 import { VelocityDistortionGallery } from '@/components/premotio/VelocityDistortionGallery';
@@ -122,14 +121,9 @@ function ServicesContent({ ready }: { ready: boolean }) {
                                     className="group flex flex-col justify-between rounded-[1.75rem] border border-[#39B29A]/18 bg-white p-7 transition-all duration-500 hover:-translate-y-1 hover:border-[#39B29A]/45 hover:shadow-[0_24px_48px_-28px_rgba(22,53,47,0.22)]"
                                 >
                                     <div>
-                                        <div className="flex items-center justify-between">
-                                            <span className="rounded-full border border-[#39B29A]/20 bg-[#F1FBF8] px-3 py-1 font-mono text-[11px] text-[#39B29A]">
-                                                {item.index}
-                                            </span>
-                                            <span className="flex size-8 items-center justify-center rounded-full border border-[#39B29A]/25 text-[#39B29A] transition-all duration-300 group-hover:border-[#39B29A] group-hover:bg-[#39B29A] group-hover:text-white">
-                                                <ArrowUpRight className="size-3.5" />
-                                            </span>
-                                        </div>
+                                        <span className="inline-block rounded-full border border-[#39B29A]/20 bg-[#F1FBF8] px-3 py-1 font-mono text-[11px] text-[#39B29A]">
+                                            {item.index}
+                                        </span>
                                         <h3 className="display-tight mt-6 text-2xl font-medium">
                                             {item.title}
                                         </h3>

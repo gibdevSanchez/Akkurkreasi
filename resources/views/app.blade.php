@@ -4,9 +4,10 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <link rel="icon" href="/images/akkur/logo-mark.png?v=2" type="image/png">
-        <link rel="shortcut icon" href="/images/akkur/logo-mark.png?v=2" type="image/png">
-        <link rel="apple-touch-icon" href="/images/akkur/logo-mark.png?v=2">
+        <link rel="icon" href="/favicon.ico?v=3" sizes="any">
+        <link rel="icon" href="/images/akkur/logo-mark.png?v=3" type="image/png">
+        <link rel="shortcut icon" href="/favicon.ico?v=3" type="image/x-icon">
+        <link rel="apple-touch-icon" href="/images/akkur/logo-mark.png?v=3">
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
